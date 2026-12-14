@@ -32,6 +32,14 @@ class LocalPlanner {
       const core::QueryConfig& queryConfig,
       uint32_t maxDrivers);
 
+  /// Returns true if the source of 'planNode' at 'sourceId' is outside the
+  /// pipeline of 'planNode'. A node shares its pipeline with its first source
+  /// only. A local exchange (LocalPartition, LocalMerge or MixedUnion) shares
+  /// it with none of its sources.
+  static bool mustStartNewPipeline(
+      const core::PlanNodePtr& planNode,
+      int32_t sourceId);
+
   // Determine which pipelines should run Grouped Execution.
   static void determineGroupedExecutionPipelines(
       const core::PlanFragment& planFragment,
